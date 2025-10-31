@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d9488" />
+    <!-- Origin Trial Tokens (yours, for localhost:80) -->
+    <!--meta name="origin-trial"
+        content="A+tVtKDKcmMob0EbLBIcxPHPA2IkC6Kvyj1UjsmjoNZ/faIuaLWUg0nsXTPbfTjhFme8QP4oK4egdMuSOXgsFAQAAABveyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUHJvbXB0QVBJTXVsdGltb2RhbElucHV0IiwiZXhwaXJ5IjoxNzc0MzEwNDAwLCJpc1RoaXJkUGFydHkiOnRydWV9">
+    <meta name="origin-trial"
+        content="A7z32zWrUsoRvnD81g32L2tN2kJ4NgfjQqifaWAUETknnwzwAHkB76MRiCBnin9kSvh+8gBY0WCVsn3I7yTB6AgAAABgeyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJV3JpdGVyQVBJIiwiZXhwaXJ5IjoxNzY5NDcyMDAwLCJpc1RoaXJkUGFydHkiOnRydWV9">
+    <meta name="origin-trial"
+        content="A20hhEs636XXKLqoTNr5Rc868xYnM2ko3u/+8b7H+dHr5rijEDRb/XTIOr/FfPo2SAVUFOqDe7g6SGvaHpnUGw8AAABieyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUmV3cml0ZXJBUEkiLCJleHBpcnkiOjE3Njk0NzIwMDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=">
+    <meta name="origin-trial"
+        content="Aziub/pEvgMtCI8zZTUZIAwYP5xQtC20dwhMR5uS2lUidYXqK8XfnMOVLa5mYEiUOiwMHq8MURXLL/PSveHT1QIAAABleyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUHJvb2ZyZWFkZXJBUEkiLCJleHBpcnkiOjE3NzkxNDg4MDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=">
+    <meta name="origin-trial"
+        content="AyBqg3piaq5wxDe56QpT8tQMBOpRnRy+dLBq/L3BDU2Bw+WTfXqZLdce9TNAHSLSEbTcCV10WUqWDRqzY+gLigQAAABneyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJU3VtbWFyaXphdGlvbkFQSSIsImV4cGlyeSI6MTc2MDQwMDAwMCwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ=="-->
+         <!--promptapi-->
+    <meta name="origin-trial"
+        content="A+tVtKDKcmMob0EbLBIcxPHPA2IkC6Kvyj1UjsmjoNZ/faIuaLWUg0nsXTPbfTjhFme8QP4oK4egdMuSOXgsFAQAAABveyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUHJvbXB0QVBJTXVsdGltb2RhbElucHV0IiwiZXhwaXJ5IjoxNzc0MzEwNDAwLCJpc1RoaXJkUGFydHkiOnRydWV9">
+    <!--proofreaderapi-->
+    <meta name="origin-trial"
+        content="Aziub/pEvgMtCI8zZTUZIAwYP5xQtC20dwhMR5uS2lUidYXqK8XfnMOVLa5mYEiUOiwMHq8MURXLL/PSveHT1QIAAABleyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUHJvb2ZyZWFkZXJBUEkiLCJleHBpcnkiOjE3NzkxNDg4MDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=">
+    <!--rewriterapi-->
+    <meta name="origin-trial"
+        content="A23az/37RKQBRPG0dLLOUyJbAABKGzZXfg1m2MW68OT1vT+xH03LJHfm9Zh33H5MmPUhQ01tctqL9cbDjW2kuQgAAABieyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJUmV3cml0ZXJBUEkiLCJleHBpcnkiOjE3NzY3Mjk2MDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=">
+        <!--writerapi-->
+    <meta name="origin-trial"
+        content="A7z32zWrUsoRvnD81g32L2tN2kJ4NgfjQqifaWAUETknnwzwAHkB76MRiCBnin9kSvh+8gBY0WCVsn3I7yTB6AgAAABgeyJvcmlnaW4iOiJodHRwOi8vbG9jYWxob3N0OjgwIiwiZmVhdHVyZSI6IkFJV3JpdGVyQVBJIiwiZXhwaXJ5IjoxNzY5NDcyMDAwLCJpc1RoaXJkUGFydHkiOnRydWV9">
+    
+    <link rel="manifest" href="./public/manifest.json" />
+    <title>PrivyDocs – Offline AI Assistant</title>
+  </head>
+  <body>
+    <app-root></app-root>
+    <script type="module" src="./src/index.js"></script>
+  </body>
+</html>

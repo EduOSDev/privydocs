@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrivyDocs — AI Hybrid Detection</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #fafafa;
+      color: #222;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 700px;
+      background: #fff;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      text-align: left;
+      background: #f3f3f3;
+    }
+    tr:last-child td { border-bottom: none; }
+    .ok { color: #008000; font-weight: 600; }
+    .fail { color: #d00; font-weight: 600; }
+    .warn { color: #c77b00; font-weight: 600; }
+    .note {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-left: 4px solid #06c;
+      background: #eef6ff;
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 PrivyDocs — Chrome AI Hybrid Detection</h1>
+  <p>This utility checks which <code>navigator.ai</code> APIs are available in your browser environment (Canary / Stable).</p>
+
+  <table id="results">
+    <thead>
+      <tr><th>API</th><th>Status</th><th>Details</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="note" id="summary"></div>
+
+  <footer>
+    Built for PrivyDocs AI | Phase 6.5 QA Utility | © 2025
+  </footer>
+
+  <script type="module">
+    import { chromeAI } from "./src/utils/chromeAI.js";
+
+    const tbody = document.querySelector("#results tbody");
+    const summary = document.querySelector("#summary");
+
+    /**
+     * List of APIs we want to probe.
+     * Each entry: key -> property name, label -> human readable
+     */
+    const apis = [
+      { key: "getPromptModel", label: "Prompt API" },
+      { key: "getSummarizerModel", label: "Summarizer API" },
+      { key: "getProofreaderModel", label: "Proofreader API" },
+      { key: "getRewriterModel", label: "Rewriter API" },
+      { key: "getWriterModel", label: "Writer API" },
+      { key: "getTranslatorModel", label: "Translator API" },
+      { key: "getSpeechRecognitionModel", label: "Speech Recognition" }
+    ];
+
+    async function detectAI() {
+      const navAI = navigator.ai;
+      const hasAI = typeof navAI !== "undefined";
+
+      // Build rows for each API
+      for (const api of apis) {
+        let status = "❌ Unavailable";
+        let cls = "fail";
+        let details = "navigator.ai not present";
+
+        if (hasAI && typeof navAI[api.key] === "function") {
+          try {
+            const model = await navAI[api.key]();
+            if (model) {
+              status = "✅ Available";
+              cls = "ok";
+              details = "Model object returned successfully";
+            } else {
+              status = "⚠️ Detected but model null";
+              cls = "warn";
+              details = "Returned undefined/null";
+            }
+          } catch (e) {
+            status = "⚠️ Detected (Error)";
+            cls = "warn";
+            details = e.message;
+          }
+        }
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${api.label}</td>
+          <td class="${cls}">${status}</td>
+          <td>${details}</td>
+        `;
+        tbody.appendChild(row);
+      }
+
+      // Show summary
+      summary.innerHTML = hasAI
+        ? `✅ <strong>navigator.ai</strong> is detected on this browser.<br>
+           Detected: <strong>${apis.filter(a => typeof navAI?.[a.key] === "function").length}</strong> API methods.`
+        : `❌ <strong>navigator.ai</strong> is NOT available.<br>
+           You are currently running in <strong>mock fallback</strong> mode.`;
+    }
+
+    detectAI();
+  </script>
+</body>
+</html>
